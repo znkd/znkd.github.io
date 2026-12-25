@@ -2,36 +2,59 @@ name: GitHub Pages
 
 on:
   push:
-    branches: [master]  # 设置触发工作流的分支
+    branches: [master]
   pull_request:
     branches: [master]
 
-# 设置 GITHUB_TOKEN 的权限，以便工作流可以推送到仓库
+# 默认只读；仅 deploy job 提权写 gh-pages 分支
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  deploy:
+  build:
+    name: 构建校验
     runs-on: ubuntu-latest
     steps:
       - name: 检出代码
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           submodules: true  # 获取主题子模块
-          fetch-depth: 0    # 获取所有历史记录
+          fetch-depth: 0
 
       - name: 设置 Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3.3.0
         with:
-          hugo-version: '0.155.2'  # 使用与本地相同的 Hugo 版本
+          hugo-version: '0.155.2'  # 与本地版本保持一致
           extended: true
 
       - name: 构建网站
-        run: |
-          hugo --minify
+        run: hugo --minify
+
+  deploy:
+    name: 部署到 GitHub Pages
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - name: 设置 Hugo
+        uses: peaceiris/actions-hugo@v3.3.0
+        with:
+          hugo-version: '0.155.2'
+          extended: true
+
+      - name: 构建网站
+        run: hugo --minify
 
       - name: 部署到 GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public

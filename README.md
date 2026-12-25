@@ -1,0 +1,63 @@
+# 炼金室 🧪
+
+基于 [Hugo](https://gohugo.io/) + [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 的静态博客，发布于 https://znkd.github.io/ 。
+
+## 环境要求
+
+- Hugo **0.155.2 extended**（与 CI 保持一致，`hugo version` 可查看）
+- Git（含子模块支持）
+
+首次克隆后拉取主题子模块：
+
+```bash
+git submodule update --init --recursive
+```
+
+## 本地开发
+
+```bash
+npm run dev        # 等价于 hugo server -D，含草稿，http://localhost:1313
+npm run build      # 等价于 hugo --minify，输出到 public/
+```
+
+也可以直接执行 `hugo server -D` / `hugo --minify`。`public/` 与 `.hugo_build.lock` 为构建产物，已加入 `.gitignore`，**不要提交**。
+
+## 写新文章
+
+```bash
+hugo new posts/my-new-post.md
+```
+
+`archetypes/default.md` 会自动生成 YAML frontmatter（`draft: false`），规范见 `.gemini/skills/hugo-post-creator/SKILL.md`：
+
+```yaml
+---
+title: "文章标题"
+date: 'YYYY-MM-DDTHH:mm:ss+08:00'
+draft: false
+tags: ["标签1"]
+categories: ["分类"]
+toc: true
+---
+```
+
+历史文章混用 TOML (`+++`) 与 YAML (`---`)，Hugo 均可解析；**新增文章统一使用 YAML**。已发布文件不要改名，以免破坏外链（中文文件名会被百分号编码，例如 `挤压.md` → `/posts/%E6%8C%A4%E5%8E%8B/`）。
+
+## 发布链路
+
+```
+master 提交
+  └─ .github/workflows/gh-pages.yml
+       ├─ pull_request：仅执行 hugo --minify 构建校验
+       └─ push：构建后由 peaceiris/actions-gh-pages 推送至 gh-pages 分支
+            └─ GitHub Pages（source = gh-pages:/）对外提供服务
+```
+
+- 单一发布源为 `gh-pages` 分支；不要恢复 `docs/` 目录或 `publishDir = 'docs'` 配置，以免出现双轨产物。
+- 仅 `deploy` job 拥有 `contents: write` 权限，PR 构建为只读，不会覆盖线上内容。
+- 自定义域名需同时在仓库设置与 `hugo.toml` 的 `baseURL` 中配置（当前未使用 CNAME）。
+
+## 工具配置
+
+- `.gemini/skills/`：Gemini CLI 技能与文章规范（唯一真源）
+- `.windsurf/skills`：指向 `.gemini/skills` 的软链，避免多份副本漂移

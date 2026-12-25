@@ -22,7 +22,6 @@ title = "关于我"
 ## 联系我
 
 - GitHub: [znkd](https://github.com/znkd)
-- 邮箱: 
 
 ## 其他
 

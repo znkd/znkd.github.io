@@ -1,2 +1,3 @@
-description = "调用docs-writer"
-prompt = "调用docs-writer技能,{{args}}"
+[command]
+description = "调用 docs-writer 技能撰写文档"
+prompt = "调用 docs-writer 技能，{{args}}"
