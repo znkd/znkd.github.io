@@ -21,6 +21,7 @@ disableKinds = ["RSS"]  # 只禁用 RSS
   ShowPostNavLinks = true # 显示上一篇/下一篇导航
   ShowBreadCrumbs = true  # 显示面包屑导航
   ShowCodeCopyButtons = true  # 显示代码复制按钮
+  ShowViews = true            # 显示文章阅读数（Vercount / 不蒜子兼容 span）
 
 [menu]
   [[menu.main]]

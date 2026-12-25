@@ -43,6 +43,16 @@ toc: true
 
 历史文章混用 TOML (`+++`) 与 YAML (`---`)，Hugo 均可解析；**新增文章统一使用 YAML**。已发布文件不要改名，以免破坏外链（中文文件名会被百分号编码，例如 `挤压.md` → `/posts/%E6%8C%A4%E5%8E%8B/`）。
 
+## 阅读数统计
+
+文章页元信息中的阅读数由 [Vercount](https://github.com/EvanNotFound/vercount)（不蒜子兼容实现）提供：
+
+- `layouts/partials/post_meta.html`：覆盖 PaperMod 同名模板，在文章元信息中插入 `busuanzi_value_page_pv` span。
+- `layouts/partials/extend_footer.html`：仅文章页加载 `https://events.vercount.one/js`。
+- `hugo.toml` 的 `params.ShowViews = true` 为总开关；单篇文章可在 frontmatter 设 `ShowViews: false` 关闭。
+
+Vercount 是第三方免费服务（境外接入、无 ICP 备案）。若后续不可用，只需替换 `extend_footer.html` 中的脚本地址为自托管 Vercount 或自建计数 API，span 标识保持兼容即可。
+
 ## 发布链路
 
 ```

@@ -1,0 +1,4 @@
+{{- /* 文章阅读数：Vercount（不蒜子兼容实现），仅文章页加载 */ -}}
+{{- if and .IsPage (.Param "ShowViews") }}
+<script defer src="https://events.vercount.one/js"></script>
+{{- end }}
