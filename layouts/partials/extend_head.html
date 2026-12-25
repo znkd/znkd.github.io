@@ -1,0 +1,4 @@
+{{- /* 阅读数仅在文章详情页显示；PaperMod 列表页 body 带 class="list" */ -}}
+{{- if (.Param "ShowViews") }}
+<style>body.list .post-views { display: none; }</style>
+{{- end }}
