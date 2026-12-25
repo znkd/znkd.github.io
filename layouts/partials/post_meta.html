@@ -12,11 +12,6 @@
 {{- $scratch.Add "meta" (slice (printf "<span>%s</span>" (i18n "words" .WordCount | default (printf "%d words" .WordCount)))) }}
 {{- end }}
 
-{{- /* Vercount 按当前页面 URL 计数；列表页由 extend_head.html 隐藏 .post-views */ -}}
-{{- if (.Param "ShowViews") -}}
-{{- $scratch.Add "meta" (slice `<span class="post-views">阅读 <span id="busuanzi_value_page_pv">…</span></span>`) }}
-{{- end }}
-
 {{- if not (.Param "hideAuthor") -}}
 {{- with (partial "author.html" .) }}
 {{- $scratch.Add "meta" (slice (printf "<span>%s</span>" .)) }}
@@ -26,3 +21,5 @@
 {{- with ($scratch.Get "meta") }}
 {{- delimit . "&nbsp;·&nbsp;" | safeHTML -}}
 {{- end -}}
+{{- /* 阅读数连同前导分隔符一起放入 .post-views，列表页隐藏时不留多余 · */ -}}
+{{- if (.Param "ShowViews") }}<span class="post-views">&nbsp;·&nbsp;阅读 <span id="busuanzi_value_page_pv">…</span></span>{{- end -}}
