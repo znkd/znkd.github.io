@@ -54,6 +54,16 @@ toc: true
 
 Vercount 是第三方免费服务（境外接入、无 ICP 备案）。若后续不可用，只需替换 `extend_footer.html` 中的脚本地址为自托管 Vercount 或自建计数 API，span 标识保持兼容即可。
 
+## 关于页定制
+
+关于页使用独立布局，不改动 PaperMod 子模块：
+
+- `content/about/_index.md`：页面文案与结构化数据（`params.tagline`、`params.links`、`params.stack`、`params.site_links`），正文为「简介」段落。
+- `layouts/about/list.html`：专属模板（Hero 名片 + 简介 + 技术栈卡片 + 站点信息），遵循语义化标题层级与中文面包屑。
+- `assets/css/extended/about.css`：设计 token（明暗双主题，WCAG AA）与组件样式，由 PaperMod 自动打包进 `stylesheet.*.css`，无额外请求。
+
+修改自我介绍、技术栈或链接时，只需编辑 `content/about/_index.md` 的 frontmatter 与正文，无需触碰模板或 CSS。
+
 ## 发布链路
 
 ```
