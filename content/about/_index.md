@@ -8,11 +8,11 @@ description = "关于 znkd 与炼金室 🧪：技术文章、学习笔记与生
   tagline = "欢迎来到炼金室 🧪，这里记录技术文章、学习笔记与生活感悟。"
 
 [[params.links]]
-  name = "GitHub"
+  name = "znkd · GitHub"
   url = "https://github.com/znkd"
 
 [[params.links]]
-  name = "NanEric 的 GitHub"
+  name = "NanEric · GitHub"
   url = "https://github.com/NanEric"
 
 [[params.stack]]
