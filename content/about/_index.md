@@ -28,9 +28,9 @@ description = "关于 znkd 与炼金室 🧪：技术文章、学习笔记与生
   items = ["Xcode", "AI Agent", "VS Code", "Git", "Codex", "WorkBuddy", "Claude Code"]
 
 [[params.stack]]
-  title = "开发方向"
+  title = "业务与研发方向与产品"
   wide = true
-  items = ["Coding Agent 开发", "IM", "Web 应用及监控平台", "AI Token 监控"]
+  items = ["Coding Agent 开发", "IM", "Web 应用及监控平台", "AI Token 监控", "移动开发", "汽车导航业务", "音视频研发", "电商", "ERP"]
 
 [[params.site_links]]
   name = "Hugo"
@@ -43,7 +43,7 @@ description = "关于 znkd 与炼金室 🧪：技术文章、学习笔记与生
   url = "https://github.com/adityatelange/hugo-PaperMod"
 +++
 
-你好！👋 我是 znkd，一名热爱技术的开发者。
+你好！👋 我是 Eric，一名热爱技术的开发者。
 
 这个博客主要分享技术文章、学习笔记和生活感悟——把平时折腾过的东西、踩过的坑和一点想法留下来，也算给自己的实验做份记录。
 
