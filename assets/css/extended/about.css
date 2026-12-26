@@ -13,6 +13,8 @@
   --about-avatar-to: #14b8a6;
   --about-avatar-shadow: 0 6px 18px rgba(15, 118, 110, 0.28);
   --about-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+  --about-btn-bg: #f3f6f5;
+  --about-btn-border: #7e8e89;                   /* 对按钮底色 3.16:1（WCAG 1.4.11） */
   --about-space-1: 8px;
   --about-space-2: 16px;
   --about-space-3: 24px;
@@ -31,6 +33,8 @@
   --about-avatar-to: #0d9488;
   --about-avatar-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   --about-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.18);
+  --about-btn-bg: rgb(60, 62, 68);
+  --about-btn-border: rgb(145, 150, 158);        /* 对按钮底色 > 3:1（WCAG 1.4.11） */
 }
 
 /* ---------- Layout ---------- */
@@ -155,9 +159,9 @@
   gap: 8px;
   min-height: 44px;
   padding: 0 18px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--about-btn-border);
   border-radius: 8px;
-  background: var(--entry);
+  background: var(--about-btn-bg);
   color: var(--primary);
   font-size: 14px;
   font-weight: 600;

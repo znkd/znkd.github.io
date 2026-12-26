@@ -21,7 +21,12 @@
           <span>{{ $link.name }}</span>
         </a>
         {{- end }}
-        <a class="about-btn" href="{{ "/" | relURL }}">浏览文章</a>
+        <a class="about-btn" href="{{ "/" | relURL }}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+          </svg>
+          <span>浏览文章</span>
+        </a>
       </div>
     </div>
   </header>
