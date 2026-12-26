@@ -11,6 +11,10 @@ description = "关于 znkd 与炼金室 🧪：技术文章、学习笔记与生
   name = "GitHub"
   url = "https://github.com/znkd"
 
+[[params.links]]
+  name = "NanEric 的 GitHub"
+  url = "https://github.com/NanEric"
+
 [[params.stack]]
   title = "编程语言"
   items = ["C", "C++", "Swift", "Objective-C", "Python", "Shell"]
