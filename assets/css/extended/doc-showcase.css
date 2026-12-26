@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Doc showcase — 文章中展示独立 HTML 附页的组件
+   与关于页共享设计语言；明暗双主题，WCAG AA 对比度
+   ========================================================================== */
+
+:root {
+  --doc-accent: #0f766e;
+  --doc-accent-strong: #115e59;
+  --doc-accent-contrast: #ffffff;
+  --doc-accent-soft: rgba(15, 118, 110, 0.08);
+  --doc-accent-border: rgba(15, 118, 110, 0.24);
+  --doc-btn-bg: #f3f6f5;
+  --doc-btn-border: #7e8e89;                     /* 对按钮底色 3.16:1 */
+  --doc-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] {
+  --doc-accent: #5eead4;
+  --doc-accent-strong: #99f6e4;
+  --doc-accent-contrast: #0b2b28;
+  --doc-accent-soft: rgba(94, 234, 212, 0.10);
+  --doc-accent-border: rgba(94, 234, 212, 0.28);
+  --doc-btn-bg: rgb(60, 62, 68);
+  --doc-btn-border: rgb(145, 150, 158);          /* 对按钮底色 3.59:1 */
+  --doc-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.doc-showcase {
+  margin: 32px 0;
+  padding: 24px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--doc-card-shadow);
+}
+
+.doc-showcase-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.doc-showcase-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--doc-accent-soft);
+  border: 1px solid var(--doc-accent-border);
+  color: var(--doc-accent);
+}
+
+.doc-showcase-body {
+  min-width: 0;
+}
+
+.doc-showcase-eyebrow {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--doc-accent);
+}
+
+.doc-showcase-title {
+  margin-bottom: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--primary);
+}
+
+.doc-showcase-desc {
+  margin-bottom: 6px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--content);
+}
+
+.doc-showcase-meta {
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+.doc-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.doc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--doc-btn-border);
+  border-radius: 8px;
+  background: var(--doc-btn-bg);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.doc-btn:hover {
+  background: var(--doc-accent-soft);
+  border-color: var(--doc-accent);
+  transform: translateY(-1px);
+}
+
+.doc-btn--primary {
+  background: var(--doc-accent);
+  border-color: transparent;
+  color: var(--doc-accent-contrast);
+}
+
+.doc-btn--primary:hover {
+  background: var(--doc-accent-strong);
+  border-color: transparent;
+}
+
+.doc-btn:focus-visible,
+.doc-showcase-preview summary:focus-visible {
+  outline: 2px solid var(--doc-accent);
+  outline-offset: 3px;
+}
+
+.doc-showcase-preview {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.doc-showcase-preview summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.doc-showcase-preview summary::-webkit-details-marker {
+  display: none;
+}
+
+.doc-showcase-preview summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-right: 2px solid var(--doc-accent);
+  border-bottom: 2px solid var(--doc-accent);
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+}
+
+.doc-showcase-preview[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.doc-showcase-frame {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.doc-showcase-frame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+
+.doc-showcase-tip {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--secondary);
+}
+
+@media (max-width: 640px) {
+  .doc-showcase {
+    padding: 18px;
+  }
+
+  .doc-showcase-head {
+    gap: 12px;
+  }
+
+  .doc-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-btn,
+  .doc-showcase-preview summary::before {
+    transition: none;
+  }
+
+  .doc-btn:hover {
+    transform: none;
+  }
+}
