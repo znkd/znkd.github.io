@@ -21,11 +21,16 @@ description = "关于 znkd 与炼金室 🧪：技术文章、学习笔记与生
 
 [[params.stack]]
   title = "数据库"
-  items = ["MongoDB", "Redis", "SQLite"]
+  items = ["MongoDB", "Redis", "SQLite", "Postgres", "D1"]
 
 [[params.stack]]
   title = "开发工具"
-  items = ["Xcode", "AI Agent", "VS Code", "Git"]
+  items = ["Xcode", "AI Agent", "VS Code", "Git", "Codex", "WorkBuddy", "Claude Code"]
+
+[[params.stack]]
+  title = "开发方向"
+  wide = true
+  items = ["Coding Agent 开发", "IM", "Web 应用及监控平台", "AI Token 监控"]
 
 [[params.site_links]]
   name = "Hugo"

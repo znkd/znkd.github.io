@@ -43,7 +43,7 @@
     </div>
     <div class="about-stack-grid">
       {{- range . }}
-      <article class="about-card about-stack-card">
+      <article class="about-card about-stack-card{{- if .wide }} about-stack-card--wide{{- end }}">
         <h3 class="about-stack-title">{{ .title }}</h3>
         <ul class="about-chips">
           {{- range .items }}<li>{{ . }}</li>{{- end }}
