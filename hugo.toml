@@ -23,6 +23,15 @@ disableKinds = ["RSS"]  # 只禁用 RSS
   ShowCodeCopyButtons = true  # 显示代码复制按钮
   ShowViews = true            # 显示文章阅读数（Vercount / 不蒜子兼容 span）
 
+[params.assets]
+  favicon = "favicon.svg"
+  favicon16x16 = "favicon-16x16.png"
+  favicon32x32 = "favicon-32x32.png"
+  apple_touch_icon = "apple-touch-icon.png"
+  safari_pinned_tab = "safari-pinned-tab.svg"
+  theme_color = "#0f766e"
+  msapplication_TileColor = "#0f766e"
+
 [menu]
   [[menu.main]]
     identifier = "home"

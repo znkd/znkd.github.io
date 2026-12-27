@@ -64,6 +64,17 @@ Vercount 是第三方免费服务（境外接入、无 ICP 备案）。若后续
 
 修改自我介绍、技术栈或链接时，只需编辑 `content/about/_index.md` 的 frontmatter 与正文，无需触碰模板或 CSS。
 
+## 站点图标
+
+站点图标采用与关于页一致的青绿色炼金烧瓶设计（主色 `#0f766e`、亮青 `#5eead4`），存放于 `static/`，路径在 `hugo.toml` 的 `[params.assets]` 中配置：
+
+- `favicon.svg`：矢量主稿（现代浏览器 tab 图标）
+- `favicon-16x16.png` / `favicon-32x32.png` / `favicon.ico`：兼容尺寸
+- `apple-touch-icon.png`：iOS 主屏幕图标（满铺无透明角，由系统圆角）
+- `safari-pinned-tab.svg`：Safari 标签页单色剪影
+
+更换图标时，修改 `favicon.svg` 后按上述尺寸重新导出即可。
+
 ## 发布链路
 
 ```
