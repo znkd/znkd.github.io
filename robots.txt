@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://znkd.github.io/sitemap.xml
